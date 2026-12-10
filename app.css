@@ -90,7 +90,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .reader{position:fixed;inset:0;display:flex;flex-direction:column;background:#ece7dd;z-index:50}
 .r-top{display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top)) 10px 6px;background:var(--surface);border-bottom:1px solid var(--line);flex:none}
 .r-title{flex:1;font-size:14.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:rtl}
-.chip{background:var(--bg);border-radius:9px;padding:4px 9px;font-size:12.5px;color:var(--muted);flex:none}
+.chip{direction:ltr;background:var(--bg);border-radius:9px;padding:4px 9px;font-size:12.5px;color:var(--muted);flex:none}
 .r-scroll{flex:1;overflow:auto;overflow-x:auto;-webkit-overflow-scrolling:touch;position:relative;scroll-behavior:auto}
 .pages{padding:8px 8px 24px;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:100%}
 .page{position:relative;display:flex;flex-direction:column;align-items:center}

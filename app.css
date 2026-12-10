@@ -144,3 +144,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .reader.dark .a-text-edit{background:#1d2127;color:#eee}
 .reader.dark .pill{background:#22272e;border-color:#2f353d;color:#b9b4aa}
 .reader.dark .hint{color:#9aa0a8}
+
+/* pdf links + selection */
+.link-layer{position:absolute;inset:0;z-index:6;pointer-events:none}
+.pdf-link{position:absolute;display:block;pointer-events:auto;border-radius:2px}
+.pdf-link:active{background:rgba(31,111,107,.18)}
+.copy-fab{position:fixed;z-index:110;background:var(--ink);color:#fff;border-radius:12px;padding:8px 16px;font-size:14px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.reader.select-mode .hit{pointer-events:none}

@@ -203,3 +203,10 @@ html[data-theme="dark"] .signpad{background:#e9e6df}
   .split-divider::after{width:4px;height:34px}
 }
 .reader.reader-pane{position:absolute;inset:0;width:100%;height:100%;z-index:auto}
+
+.sw.cur{width:32px;height:32px;box-shadow:inset 0 0 0 2px #fff,0 0 0 1.5px var(--line)}
+.wheelrow{display:flex;gap:14px;align-items:flex-start;justify-content:center;padding:4px 0 10px}
+.wheel{touch-action:none;border-radius:50%}
+.wheelside{display:flex;flex-direction:column;gap:12px;align-items:center}
+.wheelprev{width:52px;height:52px;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.rng.wide{width:52px;height:150px;writing-mode:vertical-lr;direction:rtl;accent-color:var(--accent)}

@@ -14,6 +14,25 @@
 <body>
 <div id="lib-root"></div>
 <script type="module" src="./app.bundle.js"></script>
+<script>
+/* boot-guard: if the app has not rendered, the cached shell is probably broken.
+   Recover once automatically by dropping the cache and the worker, then reloading. */
+(function(){
+  if (sessionStorage.getItem('bootGuard') === '2') return;
+  setTimeout(function(){
+    var root = document.getElementById('lib-root');
+    if (root && root.children.length) return;
+    var n = parseInt(sessionStorage.getItem('bootGuard') || '0', 10) + 1;
+    sessionStorage.setItem('bootGuard', String(n));
+    if (n > 2) return;
+    var done = function(){ location.reload(); };
+    Promise.resolve()
+      .then(function(){ return 'caches' in window ? caches.keys().then(function(ks){ return Promise.all(ks.map(function(k){ return caches.delete(k); })); }) : null; })
+      .then(function(){ return navigator.serviceWorker && navigator.serviceWorker.getRegistrations ? navigator.serviceWorker.getRegistrations().then(function(rs){ return Promise.all(rs.map(function(r){ return r.unregister(); })); }) : null; })
+      .then(done, done);
+  }, 4000);
+})();
+</script>
 <script>if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("./sw.js").catch(function(){}); }); }</script>
 </body>
 </html>

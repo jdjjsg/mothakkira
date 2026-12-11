@@ -219,3 +219,4 @@ html[data-theme="dark"] .signpad{background:#e9e6df}
 .tico{width:22px;height:22px}
 .tlabel{font-size:9.5px;max-width:100%}
 .tool.theme-btn{width:12.5%;flex:0 0 12.5%}
+.buildtag{text-align:center;font-size:10.5px;color:var(--muted);opacity:.75;padding:6px 0 14px;direction:ltr}

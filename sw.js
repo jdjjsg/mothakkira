@@ -35,7 +35,9 @@ async function takeShare(event) {
     if (file && file.name) {
       const cache = await caches.open(SHARE_CACHE);
       const headers = { 'content-type': file.type || 'application/pdf', 'x-file-name': encodeURIComponent(file.name) };
-      await cache.put('/__share/' + id, new Response(file, { headers }));
+      // the key must live inside the app's scope, not at the domain root
+      const key = new URL('__share/' + id, self.registration.scope).href;
+      await cache.put(key, new Response(file, { headers }));
     }
     return Response.redirect(new URL('./index.html?share=' + id, url).href, 303);
   } catch (err) {

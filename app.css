@@ -249,5 +249,3 @@ html[data-theme="dark"] .signpad{background:#e9e6df}
 
 /* the running build, visible in the header */
 .buildchip{font-size:10px;opacity:.62;letter-spacing:.02em;padding:2px 7px;flex:none}
-/* a tool in hand never selects text */
-.page-box{touch-action:none}

@@ -132,8 +132,6 @@ body:not(.mode-read) .hit{touch-action:none}
 .r-bottom{flex:none;background:var(--surface);border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
 .tools{display:flex;gap:6px;overflow-x:auto;padding:2px 10px 6px;scrollbar-width:none}
 .tools::-webkit-scrollbar{display:none}
-.tool[data-tool="read"],.tool[data-tool="pdfhi"]{position:sticky;right:0;background:var(--card,#fff);z-index:2}
-.tool[data-tool="pdfhi"]{right:64px}
 .tool{flex:none;width:58px;padding:6px 2px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);background:transparent}
 .tool.on{background:var(--accent-soft);color:var(--accent)}
 .tool.dim{opacity:.35}
@@ -190,6 +188,7 @@ html[data-theme="dark"] .signpad{background:#e9e6df}
 .zbtn:active{transform:scale(.94)}
 .zbtn.zlbl{font-size:11px;font-weight:600;letter-spacing:.2px}
 
+.tools-pinned{position:sticky;right:0;display:flex;gap:6px;padding:0 4px;background:var(--bg,#fff);z-index:3}
 .split-host{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;background:var(--reader-bg);touch-action:none}
 .split-pane{position:relative;flex:1 1 0;min-height:0;min-width:0;overflow:hidden}
 .split-pane:not(.active) .r-bottom{display:none}

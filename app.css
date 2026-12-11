@@ -115,13 +115,14 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .page-box canvas{position:absolute;inset:0;display:block}
 .pdf-canvas{z-index:0}
 .anno-canvas{z-index:3;pointer-events:none}
-.text-layer{position:absolute;inset:0;z-index:2;overflow:hidden;line-height:1;pointer-events:none;user-select:text;-webkit-user-select:text}
+.text-layer{position:absolute;inset:0;z-index:2;overflow:hidden;line-height:1;pointer-events:none;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
 .text-layer span{position:absolute;white-space:pre;transform-origin:0 0;color:transparent;cursor:text}
 .text-layer ::selection{background:rgba(60,130,246,.35)}
 .dom-layer{position:absolute;inset:0;z-index:4;pointer-events:none}
 .dom-layer > *{pointer-events:auto}
 .hit{position:absolute;inset:0;z-index:5;touch-action:pan-y}
-body.mode-read .hit{touch-action:pan-x pan-y}
+body.mode-read .hit{touch-action:pan-x pan-y;pointer-events:none}
+body.mode-read .text-layer{pointer-events:auto}
 body:not(.mode-read) .hit{touch-action:none}
 body.text-mode .hit{touch-action:pan-x pan-y}
 

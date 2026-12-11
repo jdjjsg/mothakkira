@@ -18,7 +18,7 @@
 </head>
 <body>
 <div id="lib-root"></div>
-<script type="module" src="./app.f607f3ca.js?v=f607f3ca"></script>
+<script type="module" src="./app.2a7e85ba.js?v=2a7e85ba"></script>
 <script>
 /* boot-guard: if the app has not rendered, the cached shell is probably broken.
    Recover once automatically by dropping the cache and the worker, then reloading. */
@@ -36,6 +36,40 @@
       .then(function(){ return navigator.serviceWorker && navigator.serviceWorker.getRegistrations ? navigator.serviceWorker.getRegistrations().then(function(rs){ return Promise.all(rs.map(function(r){ return r.unregister(); })); }) : null; })
       .then(done, done);
   }, 4000);
+})();
+</script>
+
+<script>
+/* update-check: if the site has a newer build than the one running, drop every
+   cache, unregister any service worker and come back on the new build once. */
+(function(){
+  function runningHash(){
+    var s = [].slice.call(document.scripts).map(function(x){ return x.src || ''; })
+      .filter(function(u){ return /app\.[a-z0-9]+\.js/.test(u); })[0] || '';
+    var m = s.match(/app\.([a-z0-9]+)\.js/);
+    return m ? m[1] : '';
+  }
+  function check(){
+    fetch('./index.html?cb=' + Date.now(), { cache: 'no-store' })
+      .then(function(r){ return r.text(); })
+      .then(function(t){
+        var m = t.match(/app\.([a-z0-9]+)\.js/);
+        if (!m) return;
+        var cur = runningHash();
+        if (!cur || cur === m[1]) return;
+        if (sessionStorage.getItem('upd') === m[1]) return;
+        sessionStorage.setItem('upd', m[1]);
+        var go = function(){ location.replace('./index.html?v=' + m[1]); };
+        Promise.resolve()
+          .then(function(){ return window.caches ? caches.keys().then(function(ks){ return Promise.all(ks.map(function(k){ return caches.delete(k); })); }) : null; })
+          .then(function(){ return (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) ? navigator.serviceWorker.getRegistrations().then(function(rs){ return Promise.all(rs.map(function(r){ return r.unregister(); })); }) : null; })
+          .then(go, go);
+      })
+      .catch(function(){});
+  }
+  setTimeout(check, 1500);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) check(); });
+  window.addEventListener('pageshow', function(e){ if (e.persisted) check(); });
 })();
 </script>
 </body>

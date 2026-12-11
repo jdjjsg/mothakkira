@@ -189,3 +189,15 @@ html[data-theme="dark"] .signpad{background:#e9e6df}
 .zbtn{width:38px;height:38px;border-radius:12px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow);border:1px solid var(--line);font-size:20px;font-weight:600;display:grid;place-items:center}
 .zbtn:active{transform:scale(.94)}
 .zbtn.zlbl{font-size:11px;font-weight:600;letter-spacing:.2px}
+
+.split-host{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;background:var(--reader-bg);touch-action:none}
+.split-pane{position:relative;flex:1 1 0;min-height:0;min-width:0;overflow:hidden}
+.split-pane:not(.active) .r-bottom{display:none}
+.split-pane.active{outline:2px solid var(--accent);outline-offset:-2px}
+.split-divider{flex:0 0 10px;background:var(--line);position:relative;touch-action:none}
+.split-divider::after{content:'';position:absolute;left:50%;top:50%;width:34px;height:4px;border-radius:2px;background:var(--accent);transform:translate(-50%,-50%);opacity:.5}
+@media (orientation:landscape),(min-width:820px){
+  .split-host{flex-direction:row}
+  .split-divider::after{width:4px;height:34px}
+}
+.reader.reader-pane{position:absolute;inset:0;width:100%;height:100%;z-index:auto}

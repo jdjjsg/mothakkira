@@ -125,7 +125,7 @@ body.mode-read .hit{touch-action:pan-x pan-y}
 body:not(.mode-read) .hit{touch-action:none}
 .pnum{font-size:11px;color:var(--muted);margin-top:4px}
 .a-text{position:absolute;white-space:pre-wrap;word-break:break-word;transform-origin:0 0;line-height:1.36;pointer-events:auto}
-.a-text-edit{position:absolute;z-index:9;background:rgba(255,255,255,.94);border:1.5px dashed var(--accent);border-radius:4px;padding:2px 4px;line-height:1.36;resize:none;font-family:inherit;min-height:1.6em;overflow:hidden}
+.a-text-edit{position:absolute;z-index:9;background:rgba(255,255,255,.55);border:0;outline:0;box-shadow:none;border-radius:3px;padding:1px 3px;line-height:1.36;resize:none;font-family:inherit;min-height:1.6em;overflow:hidden}
 .a-note{position:absolute;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.18);display:grid;place-items:center;font-size:12px;transform-origin:0 0}
 .a-sign{position:absolute;transform-origin:0 0;object-fit:contain}
 .s-hit{position:absolute;background:rgba(255,214,0,.42);border-radius:2px;pointer-events:none;mix-blend-mode:multiply}
@@ -154,7 +154,7 @@ body:not(.mode-read) .hit{touch-action:none}
 .ruler canvas{display:block;border-radius:3px}
 .ruler.hidden{display:none}
 html[data-theme="dark"] .page-box{filter:var(--page-filter)}
-html[data-theme="dark"] .a-text-edit{background:#1d2127;color:#eee;border-color:var(--accent)}
+html[data-theme="dark"] .a-text-edit{background:rgba(20,24,30,.55);color:#eee;border:0;outline:0}
 html[data-theme="dark"] .sheet-back{background:rgba(0,0,0,.62)}
 html[data-theme="dark"] .thumb-img{background:#e9e6df}
 html[data-theme="dark"] .signpad{background:#e9e6df}

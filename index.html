@@ -14,11 +14,11 @@
   <meta name="apple-mobile-web-app-title" content="my note">
   <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon-180-v4.png">
-<link rel="stylesheet" href="./app.css?v=6228b424b">
+<link rel="stylesheet" href="./app.css?v=c5830fdeb">
 </head>
 <body>
 <div id="lib-root"></div>
-<script type="module" src="./app.6228b424.js?v=6228b424"></script>
+<script type="module" src="./app.c5830fde.js?v=c5830fde"></script>
 <script>
 /* boot-guard: if the app has not rendered, the cached shell is probably broken.
    Recover once automatically by dropping the cache and the worker, then reloading. */
@@ -94,6 +94,15 @@
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) check(); });
   window.addEventListener('pageshow', function(e){ if (e.persisted) check(); });
 })();
+</script>
+<script>
+/* installable app: the worker is what lets her add the app to her home screen and
+   what receives a pdf shared into it from another app */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+  });
+}
 </script>
 </body>
 </html>

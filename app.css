@@ -121,6 +121,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .dom-layer{position:absolute;inset:0;z-index:4;pointer-events:none}
 .dom-layer > *{pointer-events:auto}
 .hit{position:absolute;inset:0;z-index:5;touch-action:pan-y}
+body.mode-read .hit{touch-action:pan-x pan-y}
 .pnum{font-size:11px;color:var(--muted);margin-top:4px}
 .a-text{position:absolute;white-space:pre-wrap;word-break:break-word;transform-origin:0 0;line-height:1.36;pointer-events:auto}
 .a-text-edit{position:absolute;z-index:9;background:rgba(255,255,255,.94);border:1.5px dashed var(--accent);border-radius:4px;padding:2px 4px;line-height:1.36;resize:none;font-family:inherit;min-height:1.6em;overflow:hidden}

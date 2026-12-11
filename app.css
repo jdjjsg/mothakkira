@@ -181,7 +181,7 @@ html[data-theme="dark"] .signpad{background:#e9e6df}
 
 /* visual zoom: pages keep their layout size, only the transform changes */
 .zoom-wrap{display:flex;justify-content:center;width:100%;overflow:visible}
-.pages{transform-origin:top center;will-change:transform}
+.pages{transform-origin:0 0;will-change:transform}
 .r-scroll{touch-action:pan-x pan-y}
 .zoombox{position:fixed;left:10px;bottom:calc(104px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;z-index:70}
 .zbtn{width:38px;height:38px;border-radius:12px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow);border:1px solid var(--line);font-size:20px;font-weight:600;display:grid;place-items:center}

@@ -211,3 +211,11 @@ html[data-theme="dark"] .signpad{background:#e9e6df}
 .wheelside{display:flex;flex-direction:column;gap:12px;align-items:center}
 .wheelprev{width:52px;height:52px;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
 .rng.wide{width:52px;height:150px;writing-mode:vertical-lr;direction:rtl;accent-color:var(--accent)}
+
+/* fixed tool grid: nothing scrolls under her finger */
+.tools-bar{display:flex;flex-wrap:wrap;justify-content:flex-start;align-content:flex-start;width:100%;gap:1px 0}
+.tools-fixed,.tools{display:contents}
+.tool,.tool.small{width:12.5%;flex:0 0 12.5%;padding:4px 0 3px;overflow:hidden}
+.tico{width:22px;height:22px}
+.tlabel{font-size:9.5px;max-width:100%}
+.tool.theme-btn{width:12.5%;flex:0 0 12.5%}

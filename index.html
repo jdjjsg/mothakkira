@@ -14,11 +14,11 @@
   <meta name="apple-mobile-web-app-title" content="my note">
   <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon-180-v4.png">
-<link rel="stylesheet" href="./app.css?v=20ab1110">
+<link rel="stylesheet" href="./app.css?v=190a68c3">
 </head>
 <body>
 <div id="lib-root"></div>
-<script type="module" src="./app.20ab1110.js?v=20ab1110"></script>
+<script type="module" src="./app.190a68c3.js?v=190a68c3"></script>
 <script>
 /* boot-guard: if the app has not rendered, the cached shell is probably broken.
    Recover once automatically by dropping the cache and the worker, then reloading. */
@@ -40,14 +40,38 @@
 </script>
 
 <script>
-/* update-check: if the site has a newer build than the one running, drop every
-   cache, unregister any service worker and come back on the new build once. */
+/* update-check: if the site serves a different build than the one running, say so
+   on screen with a button that lands it. One silent automatic attempt first, then
+   the banner stays until she taps it. */
 (function(){
   function runningHash(){
     var s = [].slice.call(document.scripts).map(function(x){ return x.src || ''; })
       .filter(function(u){ return /app\.[a-z0-9]+\.js/.test(u); })[0] || '';
     var m = s.match(/app\.([a-z0-9]+)\.js/);
     return m ? m[1] : '';
+  }
+  function clearAll(){
+    return Promise.resolve()
+      .then(function(){ return window.caches ? caches.keys().then(function(ks){ return Promise.all(ks.map(function(k){ return caches.delete(k); })); }) : null; })
+      .then(function(){ return (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) ? navigator.serviceWorker.getRegistrations().then(function(rs){ return Promise.all(rs.map(function(r){ return r.unregister(); })); }) : null; })
+      .catch(function(){});
+  }
+  var shown = false;
+  function banner(cur, next){
+    if (shown) return; shown = true;
+    var b = document.createElement('div');
+    b.className = 'updbanner';
+    var t = document.createElement('span');
+    t.innerHTML = 'نسخة جديدة جاهزة <b>' + next + '</b> — أنتِ على <b>' + cur + '</b>';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = 'تحديث الآن';
+    btn.addEventListener('click', function(){
+      btn.disabled = true; btn.textContent = 'جارٍ التحديث';
+      clearAll().then(function(){ location.replace('./?v=' + next); });
+    });
+    b.appendChild(t); b.appendChild(btn);
+    document.body.appendChild(b);
   }
   function check(){
     fetch('./index.html?cb=' + Date.now(), { cache: 'no-store' })
@@ -57,17 +81,16 @@
         if (!m) return;
         var cur = runningHash();
         if (!cur || cur === m[1]) return;
-        if (sessionStorage.getItem('upd') === m[1]) return;
-        sessionStorage.setItem('upd', m[1]);
-        var go = function(){ location.replace('./index.html?v=' + m[1]); };
-        Promise.resolve()
-          .then(function(){ return window.caches ? caches.keys().then(function(ks){ return Promise.all(ks.map(function(k){ return caches.delete(k); })); }) : null; })
-          .then(function(){ return (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) ? navigator.serviceWorker.getRegistrations().then(function(rs){ return Promise.all(rs.map(function(r){ return r.unregister(); })); }) : null; })
-          .then(go, go);
+        if (!sessionStorage.getItem('upd')) {
+          sessionStorage.setItem('upd', '1');
+          clearAll().then(function(){ location.replace('./?v=' + m[1]); });
+          return;
+        }
+        banner(cur, m[1]);
       })
       .catch(function(){});
   }
-  setTimeout(check, 1500);
+  setTimeout(check, 1200);
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) check(); });
   window.addEventListener('pageshow', function(e){ if (e.persisted) check(); });
 })();

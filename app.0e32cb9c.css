@@ -379,3 +379,23 @@ html,body{background:#f5f2ea url('./hero-pen.webp') center 18%/cover no-repeat f
 .btn{border-radius:999px;box-shadow:0 6px 18px rgba(31,111,107,.22)}
 .btn.ghost{border-radius:999px;box-shadow:0 4px 14px rgba(28,24,18,.08)}
 .syncrow{border-radius:999px;box-shadow:0 4px 14px rgba(28,24,18,.08)}
+
+/* tablets and large screens: the whole composition, at its own size, with the type scaled up */
+.welcome-img{background:#fffdf8}
+@media (min-width:600px){
+  .welcome{background:#fffdf8}
+  .welcome-img{object-fit:contain;object-position:center 38%}
+  .welcome-mark{width:min(44vmin,470px)}
+  .welcome-line{font-size:clamp(16px,1.9vmin,23px)}
+  .welcome-go{font-size:clamp(16px,2vmin,22px);padding:15px 52px}
+  .welcome-body{gap:14px;padding:0 32px calc(30px + env(safe-area-inset-bottom,0px))}
+}
+@media (min-width:600px) and (min-aspect-ratio:1/1){
+  /* landscape: the artwork stands as a panel, the words sit under it, both at a tablet's scale */
+  .welcome-img{object-position:center 40%}
+  .welcome-mark{width:min(38vmin,520px)}
+}
+@media (min-width:900px){
+  .welcome-mark{width:min(40vmin,560px)}
+  .welcome-line{font-size:clamp(18px,1.7vmin,26px)}
+}

@@ -2,7 +2,7 @@
    opens without a network, and receives a pdf shared into the app from another app.
    nothing here uploads anything: a shared file is parked in a local cache and read
    straight back by the page. */
-const SHELL_CACHE = 'mothakkira-shell-v3';
+const SHELL_CACHE = 'mothakkira-shell-v4';
 const SHARE_CACHE = 'mothakkira-share';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './pdf.min.mjs', './pdf.worker.min.mjs', './icon-192-v4.png', './icon-512-v4.png', './hero-pen.webp', './hero-mark-v3.webp', './hero-pen-lg.webp'];
 
@@ -39,6 +39,16 @@ async function takeShare(event) {
       const key = new URL('__share/' + id, self.registration.scope).href;
       await cache.put(key, new Response(file, { headers }));
     }
+    // if the app is already open, give it the file directly and let it import at once
+    try {
+      const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+      const target = wins.find((c) => c.url.indexOf(self.registration.scope) === 0);
+      if (target && file && file.name) {
+        target.postMessage({ type: 'share-in', id });
+        try { await target.focus(); } catch (e) {}
+        return new Response('<!doctype html><meta charset="utf-8"><title>تم</title><body style="font-family:system-ui;padding:26px;color:#1e1c19;background:#fffdf8">تم استلام الملف، والتطبيق يفتحه الآن.</body>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+      }
+    } catch (e) {}
     return Response.redirect(new URL('./index.html?share=' + id, url).href, 303);
   } catch (err) {
     return Response.redirect(new URL('./index.html?share=err', url).href, 303);

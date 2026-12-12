@@ -431,3 +431,5 @@ html,body{background:#f5f2ea url('./hero-pen.webp') center 18%/cover no-repeat f
 
 .add-row{display:flex;justify-content:center;margin:0 0 16px}
 .add-files{padding:12px 30px;font-size:15.5px}
+.transfer-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 16px}
+.transfer-row .btn{padding:10px 14px;font-size:13.5px;box-shadow:none}

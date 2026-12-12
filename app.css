@@ -31,13 +31,13 @@ body{
 body.reading{overflow:hidden}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #lib-root{max-width:720px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
-.l-top{display:flex;align-items:center;gap:10px;margin:2px 0 14px}
+.l-top{display:flex;align-items:center;gap:10px;margin:0 -2px 14px;padding:8px 2px;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 6px 18px rgba(28,24,18,.06);position:sticky;top:0;z-index:3}
 .brand{font-weight:700;font-size:20px;letter-spacing:-.2px;color:var(--accent)}
 .l-title{flex:1;font-size:22px;font-weight:650;letter-spacing:-.3px}
 .icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--surface);box-shadow:var(--shadow);flex:none}
 .icon:active{transform:scale(.95)}
 .l-search{margin-bottom:14px}
-.input{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-size:16px;color:var(--ink)}
+.input{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-size:16px;color:var(--ink);box-shadow:0 2px 10px rgba(28,24,18,.07)}
 .input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
 .colgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .colcard{position:relative;text-align:right;background:var(--surface);border-radius:var(--r);padding:16px 14px;box-shadow:var(--shadow);min-height:104px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--line)}
@@ -354,6 +354,6 @@ html.welcoming,html.welcoming body{overflow:hidden;height:100%;overscroll-behavi
 /* the library sits on her paper, with a wash so every card stays readable */
 html,body{background:#f5f2ea url('./hero-pen.webp') center 18%/cover no-repeat fixed}
 #lib-root{position:relative;min-height:100vh;min-height:100dvh;background:transparent}
-#lib-root::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(245,242,234,.93) 0%,rgba(245,242,234,.9) 45%,rgba(245,242,234,.86) 100%)}
+#lib-root::before{content:none}
 #lib-root>*{position:relative;z-index:1}
-html[data-theme="dark"] #lib-root::before{background:linear-gradient(180deg,rgba(11,11,13,.93),rgba(11,11,13,.9))}
+

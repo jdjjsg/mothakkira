@@ -359,14 +359,15 @@ html,body{background:#f5f2ea url('./hero-pen.webp') center 18%/cover no-repeat f
 
 
 /* ---------- the library as covers on paper ---------- */
-.docgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;padding:2px 0 10px}
-.doccard.docrow{display:flex;flex-direction:column;gap:7px;padding:0;border:0;background:transparent;box-shadow:none;border-radius:0;min-height:0;text-align:center;transform:none}
+/* the covers grid: two to a row on a phone, even gutters, one shape for every card */
+.docgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;padding:2px 0 12px;align-items:start}
+.doccard.docrow{display:flex;flex-direction:column;gap:6px;padding:0;border:0;background:transparent;box-shadow:none;border-radius:0;min-height:0;text-align:center;transform:none;width:100%}
 .doccard.docrow.dragging{opacity:.9}
-.doccover{position:relative;aspect-ratio:3/4;border-radius:15px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 20px rgba(28,24,18,.16),0 1px 0 rgba(255,255,255,.9) inset;display:grid;place-items:center}
-.doccover-img{width:100%;height:100%;object-fit:cover;display:block}
-.doccover-ph{padding:12px;font-size:12px;line-height:1.5;color:var(--muted);text-align:center;word-break:break-word}
-.doccard .docname{font-size:12.5px;line-height:1.45;font-weight:600;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:0 2px}
-.doccard .docmeta{font-size:11px;color:var(--muted);margin-top:-3px}
+.doccover{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#fffdf8;border:1px solid rgba(28,24,18,.12);box-shadow:0 5px 14px rgba(28,24,18,.13),0 1px 0 rgba(255,255,255,.9) inset;display:grid;place-items:center;padding:5px}
+.doccover-img{width:100%;height:100%;object-fit:contain;display:block;border-radius:7px;background:#fffdf8}
+.doccover-ph{padding:10px;font-size:11.5px;line-height:1.45;color:var(--muted);text-align:center;word-break:break-word}
+.doccard .docname{font-size:12.5px;line-height:1.4;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;padding:0 2px;direction:rtl}
+.doccard .docmeta{font-size:11px;color:var(--muted);margin:0}
 .grip{position:absolute;top:6px;inset-inline-start:6px;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:14px;color:#5c564c;background:rgba(255,253,248,.92);box-shadow:0 1px 4px rgba(0,0,0,.18);touch-action:none;cursor:grab}
 .cover-more{position:absolute;top:6px;inset-inline-end:6px;width:26px;height:26px;border-radius:9px;border:0;display:grid;place-items:center;font-size:15px;line-height:1;color:#5c564c;background:rgba(255,253,248,.92);box-shadow:0 1px 4px rgba(0,0,0,.18);padding:0}
 
@@ -418,13 +419,12 @@ html,body{background:#f5f2ea url('./hero-pen.webp') center 18%/cover no-repeat f
   .colcard,.doccover,.syncrow,.input{box-shadow:0 6px 20px rgba(28,24,18,.10),0 1px 0 rgba(255,255,255,.9) inset}
   #lib-root{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:0 22px 18px}
   .l-top{margin:0 0 16px;padding:10px 12px;border-radius:0 0 16px 16px}
-  .docgrid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:20px 16px}
-  .doccover{aspect-ratio:3/4}
+  .docgrid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:20px 16px}
   .doccard .docname{font-size:13px}
 }
 @media (min-width:900px){
   #lib-root{max-width:1160px;padding:0 28px 22px}
-  .docgrid{grid-template-columns:repeat(auto-fill,minmax(186px,1fr));gap:24px 18px}
+  .docgrid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:24px 18px}
 }
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,14px);z-index:300;background:#1f2b2c;color:#f6f3ec;font-size:13.5px;line-height:1.5;padding:11px 18px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.28);opacity:0;transition:opacity .25s ease,transform .25s ease;max-width:86vw;text-align:center}
 .toast.in{opacity:1;transform:translate(-50%,0)}

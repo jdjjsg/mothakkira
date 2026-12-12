@@ -350,3 +350,9 @@ html.welcoming,html.welcoming body{overflow:hidden;height:100%;overscroll-behavi
 
 .welcome-mark{display:block;width:min(84vw,470px);height:auto;margin:0 auto;filter:drop-shadow(0 1px 0 rgba(255,255,255,.55))}
 @media (max-height:680px){.welcome-mark{width:min(68vw,360px)}}
+
+/* the library sits on her paper, with a wash so every card stays readable */
+#lib-root{position:relative;background:#f5f2ea url('./hero-pen.webp') center 22%/cover no-repeat}
+#lib-root::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(245,242,234,.93) 0%,rgba(245,242,234,.9) 45%,rgba(245,242,234,.86) 100%)}
+#lib-root>*{position:relative;z-index:1}
+html[data-theme="dark"] #lib-root::before{background:linear-gradient(180deg,rgba(11,11,13,.93),rgba(11,11,13,.9))}

@@ -49,7 +49,9 @@
           "name": "pdf",
           "accept": [
             "application/pdf",
-            "image/*"
+            "image/*",
+            "application/octet-stream",
+            "*/*"
           ]
         }
       ]

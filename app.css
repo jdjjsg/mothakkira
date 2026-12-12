@@ -299,3 +299,10 @@ html[data-theme="dark"] .buildchip{color:#0f0f0f;background:#f2f2f2;border-color
 
 /* a thing that is picked up shows it */
 .a-note.picked,.a-voice.picked{outline:2px solid rgba(31,111,107,.85);outline-offset:2px;box-shadow:0 10px 22px rgba(0,0,0,.28);opacity:.96}
+
+/* export sheet */
+.export-opt{display:block;width:100%;text-align:start;padding:12px 14px;border-radius:12px;white-space:normal}
+.export-opt .exp-t{font-weight:700;font-size:15px;margin-bottom:5px}
+.export-opt .exp-d{font-size:12.5px;line-height:1.65;color:var(--muted)}
+.export-opt.on{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent)}
+.exp-file{direction:ltr;text-align:start;font-size:12.5px;word-break:break-all;margin:0 0 8px;color:var(--ink)}

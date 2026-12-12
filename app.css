@@ -407,10 +407,10 @@ html,body{background:#f5f2ea url('./hero-pen.webp') center 18%/cover no-repeat f
   /* the art is never cropped into a fragment: a soft extension of it fills the screen,
      and the artwork itself sits whole and sharp on top */
   html,body{background:#efece2}
-  body::before{content:'';position:fixed;inset:-6%;z-index:-2;background:url('./hero-pen-lg.webp') center/cover no-repeat;
-    filter:blur(26px) saturate(.9) brightness(1.06);opacity:.5}
-  body::after{content:'';position:fixed;inset:0;z-index:-1;background:url('./hero-pen-lg.webp') center/contain no-repeat;opacity:.98}
-  #lib-root{max-width:1040px;margin:0 auto;padding:0 22px 18px}
+  body::before{content:'';position:fixed;inset:-6%;z-index:0;pointer-events:none;background:url('./hero-pen-lg.webp') center/cover no-repeat;
+    filter:blur(26px) saturate(.9) brightness(1.06);opacity:.55}
+  body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:url('./hero-pen-lg.webp') center/contain no-repeat;opacity:1}
+  #lib-root{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:0 22px 18px}
   .l-top{margin:0 0 16px;padding:10px 12px;border-radius:0 0 16px 16px}
   .docgrid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:20px 16px}
   .doccover{aspect-ratio:3/4}
@@ -420,3 +420,5 @@ html,body{background:#f5f2ea url('./hero-pen.webp') center 18%/cover no-repeat f
   #lib-root{max-width:1160px;padding:0 28px 22px}
   .docgrid{grid-template-columns:repeat(auto-fill,minmax(186px,1fr));gap:24px 18px}
 }
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,14px);z-index:300;background:#1f2b2c;color:#f6f3ec;font-size:13.5px;line-height:1.5;padding:11px 18px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.28);opacity:0;transition:opacity .25s ease,transform .25s ease;max-width:86vw;text-align:center}
+.toast.in{opacity:1;transform:translate(-50%,0)}

@@ -214,12 +214,12 @@ html[data-theme="dark"] .signpad{background:#e9e6df}
 .rng.wide{width:52px;height:150px;writing-mode:vertical-lr;direction:rtl;accent-color:var(--accent)}
 
 /* fixed tool grid: nothing scrolls under her finger */
-.tools-bar{display:flex;flex-wrap:wrap;justify-content:flex-start;align-content:flex-start;width:100%;gap:1px 0}
+.tools-bar{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;width:100%;gap:2px 0;padding:0 2px}
 .tools-fixed,.tools{display:contents}
-.tool,.tool.small{width:12.5%;flex:0 0 12.5%;padding:4px 0 3px;overflow:hidden}
+.tool,.tool.small{width:16.666%;flex:0 0 16.666%;padding:5px 0 4px;overflow:hidden}
 .tico{width:22px;height:22px}
-.tlabel{font-size:9.5px;max-width:100%}
-.tool.theme-btn{width:12.5%;flex:0 0 12.5%}
+.tlabel{font-size:10px;max-width:100%;letter-spacing:0}
+.tool.theme-btn{width:16.666%;flex:0 0 16.666%}
 .buildtag{text-align:center;font-size:10.5px;color:var(--muted);opacity:.75;padding:6px 0 14px;direction:ltr}
 .ruler-rot{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--surface);border:1.5px solid var(--line);box-shadow:0 1px 4px rgba(0,0,0,.25);display:grid;place-items:center;touch-action:none}
 .ruler-rot::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent)}

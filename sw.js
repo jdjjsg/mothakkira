@@ -4,7 +4,7 @@
    straight back by the page. */
 const SHELL_CACHE = 'mothakkira-shell-v3';
 const SHARE_CACHE = 'mothakkira-share';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './pdf.min.mjs', './pdf.worker.min.mjs', './icon-192-v4.png', './icon-512-v4.png', './hero-pen.webp', './hero-mark.webp'];
+const SHELL = ['./', './index.html', './manifest.webmanifest', './pdf.min.mjs', './pdf.worker.min.mjs', './icon-192-v4.png', './icon-512-v4.png', './hero-pen.webp', './hero-mark-v2.webp'];
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();

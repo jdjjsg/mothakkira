@@ -59,5 +59,30 @@
   "categories": [
     "education",
     "productivity"
+  ],
+  "file_handlers": [
+    {
+      "action": "./index.html?source=file",
+      "accept": {
+        "application/pdf": [
+          ".pdf"
+        ]
+      }
+    },
+    {
+      "action": "./index.html?source=image",
+      "accept": {
+        "image/jpeg": [
+          ".jpg",
+          ".jpeg"
+        ],
+        "image/png": [
+          ".png"
+        ],
+        "image/webp": [
+          ".webp"
+        ]
+      }
+    }
   ]
 }

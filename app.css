@@ -308,3 +308,29 @@ html[data-theme="dark"] .buildchip{color:#0f0f0f;background:#f2f2f2;border-color
 .exp-file{direction:ltr;text-align:start;font-size:12.5px;word-break:break-all;margin:0 0 8px;color:var(--ink)}
 .rev-btn{padding:5px 11px;border-radius:999px;background:var(--accent);color:var(--on-accent);border:0;font:inherit;font-size:12.5px;font-weight:700;line-height:1.5}
 .rev-btn:active{opacity:.85}
+.syncrow{display:flex;align-items:center;gap:8px;width:100%;margin:10px 0 0;padding:11px 13px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font:inherit;color:var(--ink);text-align:start}
+.sync-dot{width:9px;height:9px;border-radius:50%;background:#c9c2b4;flex:0 0 auto}
+.sync-dot.on{background:#2e9e6b;box-shadow:0 0 0 3px rgba(46,158,107,.18)}
+.sync-txt{font-size:13px}
+.sync-head{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}
+.sync-state{font-weight:700;font-size:14px;margin-bottom:2px}
+
+/* the opening screen */
+.welcome{position:fixed;inset:0;z-index:200;overflow:hidden;background:#06171b;opacity:0;transition:opacity .5s ease}
+.welcome.in{opacity:1}
+.welcome.out{opacity:0}
+.welcome-pic{position:absolute;inset:0;display:block}
+.welcome-img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block;transform:scale(1.04);transition:transform 14s ease-out}
+.welcome.in .welcome-img{transform:scale(1)}
+.welcome-scrim{position:absolute;inset:0;background:
+  linear-gradient(to top, rgba(4,17,21,.94) 0%, rgba(4,17,21,.72) 22%, rgba(4,17,21,.28) 46%, rgba(4,17,21,0) 68%),
+  radial-gradient(120% 80% at 50% 40%, rgba(0,0,0,0) 45%, rgba(3,14,18,.55) 100%)}
+.welcome-body{position:absolute;inset-inline:0;bottom:0;padding:0 26px calc(30px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.welcome-name{font:600 30px/1.1 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:#f4fbfc;letter-spacing:.06em;direction:ltr}
+.welcome-line{margin:0;font-size:15.5px;line-height:1.6;color:#dff1f2;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.welcome-go{appearance:none;border:0;border-radius:999px;padding:13px 40px;font:inherit;font-size:16px;font-weight:700;color:#fff;background:var(--accent);box-shadow:0 10px 26px rgba(0,0,0,.34)}
+.welcome-go:active{transform:translateY(1px)}
+@media (prefers-reduced-motion: reduce){
+  .welcome,.welcome-img{transition:none}
+  .welcome-img,.welcome.in .welcome-img{transform:none}
+}

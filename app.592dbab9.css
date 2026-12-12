@@ -383,10 +383,12 @@ html,body{background:#f5f2ea url('./hero-pen.webp') center 18%/cover no-repeat f
 /* tablets and large screens: the whole composition, at its own size, with the type scaled up */
 .welcome-img{background:#fffdf8}
 @media (min-width:600px){
-  .welcome{background:#ffffff}
-  .welcome-img{object-fit:contain;object-position:center 38%;background:#ffffff;
-    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);
-    mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+  .welcome{background:#efece2}
+  .welcome::before{content:'';position:absolute;inset:-8%;background:url('./hero-pen-lg.webp') center 20%/cover no-repeat;
+    filter:blur(30px) saturate(1.04) brightness(.97);transform:scale(1.18);pointer-events:none}
+  .welcome-img{object-fit:contain;object-position:center 38%;background:transparent;
+    -webkit-mask-image:radial-gradient(115% 88% at 50% 46%,#000 52%,rgba(0,0,0,0) 88%);
+    mask-image:radial-gradient(115% 88% at 50% 46%,#000 52%,rgba(0,0,0,0) 88%)}
   .welcome-mark{width:min(44vmin,470px)}
   .welcome-line{font-size:clamp(16px,1.9vmin,23px)}
   .welcome-go{font-size:clamp(16px,2vmin,22px);padding:15px 52px}
@@ -407,9 +409,11 @@ html,body{background:#f5f2ea url('./hero-pen.webp') center 18%/cover no-repeat f
   /* the art is never cropped into a fragment: a soft extension of it fills the screen,
      and the artwork itself sits whole and sharp on top */
   html,body{background:#efece2}
-  body::before{content:'';position:fixed;inset:-6%;z-index:0;pointer-events:none;background:url('./hero-pen-lg.webp') center/cover no-repeat;
-    filter:blur(26px) saturate(.9) brightness(1.06);opacity:.55}
-  body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:url('./hero-pen-lg.webp') center/contain no-repeat;opacity:1}
+  body::before{content:'';position:fixed;inset:-10%;z-index:0;pointer-events:none;background:url('./hero-pen-lg.webp') center 20%/cover no-repeat;
+    filter:blur(30px) saturate(1.04) brightness(.97);transform:scale(1.2)}
+  body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:url('./hero-pen-lg.webp') center/contain no-repeat;
+    -webkit-mask-image:radial-gradient(115% 92% at 50% 45%,#000 52%,rgba(0,0,0,0) 88%);
+    mask-image:radial-gradient(115% 92% at 50% 45%,#000 52%,rgba(0,0,0,0) 88%)}
   #lib-root{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:0 22px 18px}
   .l-top{margin:0 0 16px;padding:10px 12px;border-radius:0 0 16px 16px}
   .docgrid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:20px 16px}

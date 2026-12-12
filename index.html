@@ -14,11 +14,23 @@
   <meta name="apple-mobile-web-app-title" content="my note">
   <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon-180-v4.png">
-<link rel="stylesheet" href="./app.css?v=9020f282b">
+<link rel="stylesheet" href="./app.css?v=75966c18b">
 </head>
 <body>
+<div id="welcome" class="welcome" hidden aria-label="my note">
+  <picture class="welcome-pic">
+    <source media="(max-aspect-ratio: 4/5)" srcset="./hero-portrait.webp">
+    <img class="welcome-img" src="./hero-wide.webp" alt="" decoding="async" fetchpriority="high">
+  </picture>
+  <div class="welcome-scrim"></div>
+  <div class="welcome-body">
+    <div class="welcome-name">my note</div>
+    <p class="welcome-line">مكتبتُك وقلمُك في مكانٍ واحد</p>
+    <button class="welcome-go" id="welcome-go">ابدئي</button>
+  </div>
+</div>
 <div id="lib-root"></div>
-<script type="module" src="./app.9020f282.js?v=9020f282"></script>
+<script type="module" src="./app.75966c18.js?v=75966c18"></script>
 <script>
 /* boot-guard: if the app has not rendered, the cached shell is probably broken.
    Recover once automatically by dropping the cache and the worker, then reloading. */

@@ -335,3 +335,13 @@ html[data-theme="dark"] .buildchip{color:#0f0f0f;background:#f2f2f2;border-color
 }
 
 .brand{font-size:15px;font-weight:700;letter-spacing:.02em;white-space:nowrap;direction:ltr}
+
+@font-face{font-family:'Ornament Serif';src:url('./fonts/cormorant.woff2') format('woff2');font-weight:500 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Ornament Serif';src:url('./fonts/cormorant-600-italic.woff2') format('woff2');font-weight:500 700;font-style:italic;font-display:swap}
+.welcome-orn{display:flex;align-items:center;gap:9px;margin-bottom:2px}
+.welcome-orn .orn-l,.welcome-orn .orn-r{display:block;width:44px;height:1px;background:linear-gradient(90deg,rgba(27,42,45,0),rgba(27,42,45,.55))}
+.welcome-orn .orn-r{background:linear-gradient(90deg,rgba(27,42,45,.55),rgba(27,42,45,0))}
+.welcome-orn .orn-d{display:block;width:5px;height:5px;transform:rotate(45deg);background:rgba(27,42,45,.6)}
+.welcome-name{font-family:'Ornament Serif',Georgia,'Times New Roman',serif;font-weight:700;font-size:40px;line-height:1.12;color:#17272a;letter-spacing:.01em;direction:ltr;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.welcome-name em{font-style:italic;font-weight:600;color:#1f4a4c}
+.welcome-name span{white-space:nowrap}

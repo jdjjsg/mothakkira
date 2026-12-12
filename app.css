@@ -293,3 +293,6 @@ html[data-theme="dark"] .buildchip{color:#0f0f0f;background:#f2f2f2;border-color
 .doclist.grid .docname{font-size:13px;line-height:1.3}
 .doclist.grid .docmeta{font-size:11px}
 .doclist.grid .docbar{width:100%}
+.a-voice .mk-pause{display:none}
+.a-voice.playing .mk-play{display:none}
+.a-voice.playing .mk-pause{display:grid}

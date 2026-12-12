@@ -296,3 +296,6 @@ html[data-theme="dark"] .buildchip{color:#0f0f0f;background:#f2f2f2;border-color
 .a-voice .mk-pause{display:none}
 .a-voice.playing .mk-play{display:none}
 .a-voice.playing .mk-pause{display:grid}
+
+/* a thing that is picked up shows it */
+.a-note.picked,.a-voice.picked{outline:2px solid rgba(31,111,107,.85);outline-offset:2px;box-shadow:0 10px 22px rgba(0,0,0,.28);opacity:.96}

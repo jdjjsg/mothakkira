@@ -401,3 +401,22 @@ html,body{background:#f5f2ea url('./hero-pen.webp') center 18%/cover no-repeat f
   .welcome-mark{width:min(40vmin,560px)}
   .welcome-line{font-size:clamp(18px,1.7vmin,26px)}
 }
+
+/* ---------- tablets and large screens: a composed page, not a stretched phone ---------- */
+@media (min-width:600px){
+  /* the art is never cropped into a fragment: a soft extension of it fills the screen,
+     and the artwork itself sits whole and sharp on top */
+  html,body{background:#efece2}
+  body::before{content:'';position:fixed;inset:-6%;z-index:-2;background:url('./hero-pen-lg.webp') center/cover no-repeat;
+    filter:blur(26px) saturate(.9) brightness(1.06);opacity:.5}
+  body::after{content:'';position:fixed;inset:0;z-index:-1;background:url('./hero-pen-lg.webp') center/contain no-repeat;opacity:.98}
+  #lib-root{max-width:1040px;margin:0 auto;padding:0 22px 18px}
+  .l-top{margin:0 0 16px;padding:10px 12px;border-radius:0 0 16px 16px}
+  .docgrid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:20px 16px}
+  .doccover{aspect-ratio:3/4}
+  .doccard .docname{font-size:13px}
+}
+@media (min-width:900px){
+  #lib-root{max-width:1160px;padding:0 28px 22px}
+  .docgrid{grid-template-columns:repeat(auto-fill,minmax(186px,1fr));gap:24px 18px}
+}

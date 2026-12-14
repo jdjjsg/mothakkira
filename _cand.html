@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>cand</title>
+<script type="module">
+const q = new URLSearchParams(location.search).get('f') || 'app.592dbab9zw18.js';
+import('./' + q).then(() => { window.__cand = 'ok'; document.title = 'ok'; })
+  .catch(e => { window.__cand = 'err:' + String(e && e.message || e); document.title = 'err'; });
+</script>

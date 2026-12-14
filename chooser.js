@@ -33,12 +33,12 @@
       const close = (v) => { wrap.remove(); resolve(v); };
       cols.forEach((c) => {
         const b = document.createElement('button'); b.type = 'button'; b.style.cssText = ITEM;
-        b.textContent = '📁 ' + c.name;
+        b.textContent = c.name;
         b.addEventListener('click', () => close(c));
         box.append(b);
       });
       const nw = document.createElement('button'); nw.type = 'button'; nw.style.cssText = ITEM;
-      nw.textContent = '➕ مجموعة جديدة';
+      nw.textContent = 'مجموعة جديدة';
       nw.addEventListener('click', async () => {
         const name = prompt('اسم المجموعة؟', 'مجموعة جديدة');
         if (!name) return;

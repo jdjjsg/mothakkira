@@ -4,50 +4,74 @@
 (function () {
   if (window.__textfix) return;
   window.__textfix = true;
-  let drag = null, suppressClick = false;
+  var drag = null, suppressClick = false;
   function box(e) { return e.target && e.target.closest && e.target.closest('.a-text'); }
   function down(e) {
-    const el = box(e);
+    var el = box(e);
     if (!el || el.classList.contains('a-text-edit')) return;
-    const r = el.getBoundingClientRect();
-    drag = { el, id: el.dataset.aid, x0: e.clientX, y0: e.clientY, l0: parseFloat(el.style.left) || 0, t0: parseFloat(el.style.top) || 0, moved: false, dx: 0, dy: 0 };
+    drag = { el: el, id: el.dataset.aid, x0: e.clientX, y0: e.clientY,
+      l0: parseFloat(el.style.left) || 0, t0: parseFloat(el.style.top) || 0,
+      moved: false, dx: 0, dy: 0 };
   }
   function move(e) {
     if (!drag) return;
-    const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
-    if (!drag.moved && Math.hypot(dx, dy) < 9) return;
-    drag.moved = true;
-    drag.dx = dx; drag.dy = dy;
-    e.preventDefault();
-    e.stopPropagation();
+    var dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+    if (!drag.moved && Math.sqrt(dx * dx + dy * dy) < 9) return;
+    drag.moved = true; drag.dx = dx; drag.dy = dy;
+    e.preventDefault(); e.stopPropagation();
     drag.el.style.left = (drag.l0 + dx) + 'px';
     drag.el.style.top = (drag.t0 + dy) + 'px';
   }
-  async function up(e) {
+  function up(e) {
     if (!drag) return;
-    const d = drag; drag = null;
+    var d = drag; drag = null;
     if (!d.moved) return;
     suppressClick = true;
     e.preventDefault(); e.stopPropagation();
+    try { var sel = window.getSelection(); if (sel && sel.removeAllRanges) sel.removeAllRanges(); } catch (err) {}
+    var A = window.__pdfapp && window.__pdfapp.annos;
+    if (!A) return;
+    var pid = null, hit = null;
+    for (var k in A) { var list = A[k] || []; for (var i = 0; i < list.length; i++) if (list[i].id === d.id) { pid = k; hit = list[i]; } }
+    if (!pid || !hit) return;
+    var wPdf = hit.w || 180;
+    var s = (parseFloat(d.el.style.width) || 0) / wPdf;
+    if (!s || !isFinite(s)) return;
+    hit.x = hit.x + d.dx / s;
+    hit.y = hit.y - d.dy / s;
     try {
-      const db = await new Promise((res, rej) => { const q = indexedDB.open('mofakkira-pdf', 2); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
-      let docId = window.__voiceDoc || '';
-      try { if (history.state && history.state.id) docId = history.state.id; } catch (e) {}
-      const rec = await new Promise((res, rej) => { const t = db.transaction('annos', 'readonly'); const q = t.objectStore('annos').get(docId); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
-      if (!rec || !rec.data || !rec.data.pages) return;
-      let hit = null;
-      for (const pid in rec.data.pages) for (const it of rec.data.pages[pid]) if (it.id === d.id) hit = it;
-      if (!hit) return;
-      const s = (parseFloat(d.el.style.width) || 0) / (hit.w || 180);
-      if (!s || !isFinite(s)) return;
-      hit.x = hit.x + d.dx / s;
-      hit.y = hit.y - d.dy / s;
-      await new Promise((res, rej) => { const t = db.transaction('annos', 'readwrite'); t.objectStore('annos').put({ docId, data: rec.data, updatedAt: Date.now() }); t.oncomplete = res; t.onerror = () => rej(t.error); });
+      var P = window.__pdfapp;
+      var pageEl = d.el.closest('[data-pid]');
+      var pg = (P.pages || []).filter(function (p) { return p.id === pid; })[0];
+      if (pageEl && pg) P.renderDom(pageEl, pg, P.vpFor(pg, P.scaleOf(pg)));
     } catch (err) {}
+    try {
+      var open = indexedDB.open('mofakkira-pdf', 2);
+      open.onsuccess = function () {
+        var db = open.result;
+        var rt = db.transaction('annos', 'readonly');
+        var g = rt.objectStore('annos').get(docId());
+        g.onsuccess = function () {
+          var rec = g.result;
+          if (!rec || !rec.data || !rec.data.pages) return;
+          rec.data.pages[pid] = JSON.parse(JSON.stringify(A[pid] || []));
+          rec.updatedAt = Date.now();
+          var wt = db.transaction('annos', 'readwrite');
+          wt.objectStore('annos').put(rec);
+        };
+      };
+    } catch (err) {}
+  }
+  function docId() {
+    var id = window.__voiceDoc || '';
+    try { if (history.state && history.state.id) id = history.state.id; } catch (e) {}
+    return id;
   }
   document.addEventListener('pointerdown', down, true);
   document.addEventListener('pointermove', move, true);
   document.addEventListener('pointerup', up, true);
   document.addEventListener('pointercancel', up, true);
-  document.addEventListener('click', (e) => { if (suppressClick && box(e)) { suppressClick = false; e.stopPropagation(); e.preventDefault(); } }, true);
+  document.addEventListener('click', function (e) {
+    if (suppressClick && box(e)) { suppressClick = false; e.stopPropagation(); e.preventDefault(); }
+  }, true);
 })();

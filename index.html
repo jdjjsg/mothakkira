@@ -27,7 +27,7 @@
   </div>
 </div>
 <div id="lib-root"></div>
-<script type="module" src="./app.592dbab9zw14.js?v=zw3"></script>
+<script type="module" src="./app.592dbab9zw15.js?v=zw3"></script>
 <script>
 /* boot-guard: if the app has not rendered, the cached shell is probably broken.
    Recover once automatically by dropping the cache and the worker, then reloading. */
@@ -124,6 +124,30 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
   });
 }
+</script>
+<script>
+/* the build she is running, in the corner: it is how we know whether her phone is on
+   the new build or a cached one */
+(function(){
+  function hash(){
+    var s = [].slice.call(document.scripts).map(function(x){ return x.src || ''; })
+      .filter(function(u){ return /app\.[a-z0-9]+\.js/.test(u); })[0] || '';
+    var m = s.match(/app\.([a-z0-9]+)\.js/);
+    return m ? m[1] : '';
+  }
+  function show(){
+    if (!document.body || document.getElementById('buildtag')) return;
+    var d = document.createElement('div');
+    d.id = 'buildtag';
+    d.textContent = hash();
+    d.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:99999;font:11px/1.2 ui-monospace,Menlo,monospace;'
+      + 'color:rgba(30,28,25,.5);background:rgba(255,255,255,.7);border-radius:6px;padding:2px 6px;'
+      + 'pointer-events:none;direction:ltr;user-select:none';
+    document.body.appendChild(d);
+  }
+  function boot(){ setTimeout(show, 500); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
 </script>
 </body>
 </html>

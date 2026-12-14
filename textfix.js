@@ -30,12 +30,9 @@
     suppressClick = true;
     e.preventDefault(); e.stopPropagation();
     try {
-      const db = await new Promise((res, rej) => { const q = indexedDB.open('mofakka-pdf', 2); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
-      db.close();
-    } catch (err) {}
-    try {
       const db = await new Promise((res, rej) => { const q = indexedDB.open('mofakkira-pdf', 2); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
-      const docId = (history.state && history.state.id) || window.__voiceDoc || '';
+      let docId = window.__voiceDoc || '';
+      try { if (history.state && history.state.id) docId = history.state.id; } catch (e) {}
       const rec = await new Promise((res, rej) => { const t = db.transaction('annos', 'readonly'); const q = t.objectStore('annos').get(docId); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
       if (!rec || !rec.data || !rec.data.pages) return;
       let hit = null;

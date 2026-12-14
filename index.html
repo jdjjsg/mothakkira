@@ -27,7 +27,7 @@
   </div>
 </div>
 <div id="lib-root"></div>
-<script type="module" src="./app.592dbab9zw6.js?v=zw3"></script>
+<script type="module" src="./app.592dbab9zw7.js?v=zw3"></script>
 <script>
 /* boot-guard: if the app has not rendered, the cached shell is probably broken.
    Recover once automatically by dropping the cache and the worker, then reloading. */
@@ -36,6 +36,7 @@
   setTimeout(function(){
     var root = document.getElementById('lib-root');
     if (root && root.children.length) return;
+    if (document.getElementById('r-scroll') || document.querySelector('.r-scroll')) return;
     var n = parseInt(sessionStorage.getItem('bootGuard') || '0', 10) + 1;
     sessionStorage.setItem('bootGuard', String(n));
     if (n > 2) return;
@@ -49,9 +50,9 @@
 </script>
 
 <script>
-/* update-check: if the site serves a different build than the one running, say so
-   on screen with a button that lands it. One silent automatic attempt first, then
-   the banner stays until she taps it. */
+/* update-check: a newer build never takes her out of a file she is reading.
+   while a document is open the check only remembers the new build; the swap happens
+   the moment she is back on the shelf, or on the next start. */
 (function(){
   function runningHash(){
     var s = [].slice.call(document.scripts).map(function(x){ return x.src || ''; })
@@ -65,7 +66,14 @@
       .then(function(){ return (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) ? navigator.serviceWorker.getRegistrations().then(function(rs){ return Promise.all(rs.map(function(r){ return r.unregister(); })); }) : null; })
       .catch(function(){});
   }
-  var shown = false;
+  // a file is open whenever the reader is on screen
+  function reading(){
+    try { return !!(document.getElementById('r-scroll') || document.querySelector('.r-scroll')); } catch (e) { return false; }
+  }
+  var autoTried = false, pending = '', shown = false;
+  function apply(hash){
+    return clearAll().then(function(){ location.replace('./?v=' + hash); });
+  }
   function banner(cur, next){
     if (shown) return; shown = true;
     var b = document.createElement('div');
@@ -77,10 +85,16 @@
     btn.textContent = 'تحديث الآن';
     btn.addEventListener('click', function(){
       btn.disabled = true; btn.textContent = 'جارٍ التحديث';
-      clearAll().then(function(){ location.replace('./?v=' + next); });
+      apply(next);
     });
     b.appendChild(t); b.appendChild(btn);
     document.body.appendChild(b);
+  }
+  function land(){
+    if (!pending || reading()) return;
+    var h = pending; pending = '';
+    autoTried = true;
+    apply(h);
   }
   function check(){
     fetch('./index.html?cb=' + Date.now(), { cache: 'no-store' })
@@ -89,18 +103,16 @@
         var m = t.match(/app\.([a-z0-9]+)\.js/);
         if (!m) return;
         var cur = runningHash();
-        if (!cur || cur === m[1]) return;
-        if (!sessionStorage.getItem('upd')) {
-          sessionStorage.setItem('upd', '1');
-          clearAll().then(function(){ location.replace('./?v=' + m[1]); });
-          return;
-        }
+        if (!cur || cur === m[1]) { pending = ''; return; }
+        if (reading()) { pending = m[1]; return; }   // never mid-file
+        if (!autoTried) { autoTried = true; apply(m[1]); return; }
         banner(cur, m[1]);
       })
       .catch(function(){});
   }
   setTimeout(check, 1200);
-  document.addEventListener('visibilitychange', function(){ if (!document.hidden) check(); });
+  setInterval(land, 4000);
+  document.addEventListener('visibilitychange', function(){ if (document.hidden) return; if (pending) land(); else check(); });
   window.addEventListener('pageshow', function(e){ if (e.persisted) check(); });
 })();
 </script>

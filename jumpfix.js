@@ -15,9 +15,9 @@
     h.textContent = 'انتقال إلى صفحة';
     h.setAttribute('style', 'font-weight:700;margin-bottom:12px');
     input = document.createElement('input');
-    input.type = 'number';
-    input.min = '1';
+    input.type = 'text';
     input.inputMode = 'numeric';
+    input.autocomplete = 'off';
     input.setAttribute('style', 'width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #d9d2c4;border-radius:12px;font-size:20px;text-align:center;background:#fff;color:#221f1a;direction:ltr');
     var row = document.createElement('div');
     row.setAttribute('style', 'display:flex;gap:10px;margin-top:14px');
@@ -33,6 +33,7 @@
     card.addEventListener('click', function (e) { if (e.target === card) hide(); });
     go.addEventListener('click', submit);
     cancel.addEventListener('click', hide);
+    input.addEventListener('input',function(){var v=toAscii(input.value);if(v!==input.value)input.value=v;});
     input.addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); if (e.key === 'Escape') hide(); });
     document.body.appendChild(card);
     return card;
@@ -44,8 +45,13 @@
     setTimeout(function () { try { input.focus(); } catch (e) {} }, 40);
   }
   function hide() { if (card) card.style.display = 'none'; }
+  function toAscii(v) {
+    return String(v || '').replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+      .replace(/[^0-9]/g, '');
+  }
   function submit() {
-    var n = parseInt((input && input.value) || '', 10);
+    var n = parseInt(toAscii(input && input.value), 10);
     var t = total();
     if (!n || !t) { hide(); return; }
     n = Math.max(1, Math.min(t, n));

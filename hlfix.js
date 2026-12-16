@@ -107,7 +107,7 @@
   // ink of the word. only the position and the width are set here, never the height.
   function shape(info, word, bar) {
     var vp = info.vp;
-    var hb = Math.max(5, word.h * 1.55) / vp.scale;
+    var hb = 14;   // fixed thickness: same for every word, scaled only by her slider
     var cyCss = word.ly + word.h / 2;
     var pt = vp.convertToPdfPoint(word.lx, cyCss);
     return { x: pt[0], y: pt[1] + hb / 2, w: word.w / vp.scale, hb: hb };

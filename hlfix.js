@@ -67,7 +67,6 @@
   function wordAt(info, x, y) {
     var tl = info.pageEl._parts && info.pageEl._parts.textLayer;
     if (!tl) return null;
-    var z = info.z || 1;
     var px = x - info.box.left, py = y - info.box.top;
     var best = null, bd = 1e9;
     var spans = tl.querySelectorAll('span');
@@ -86,7 +85,7 @@
         var dy = py < ly ? ly - py : (py > ly + rect.height ? py - (ly + rect.height) : 0);
         if (dy > 14 || dx > 8) continue;
         var d = dy * 3 + dx;
-        if (d < bd) { bd = d; best = { lx: lx / z, ly: ly / z, w: rect.width / z, h: rect.height / z, word: m[0] }; }
+        if (d < bd) { bd = d; best = { lx: lx, ly: ly, w: rect.width, h: rect.height, word: m[0] }; }
       }
     }
     return best;
@@ -112,24 +111,6 @@
     var cyCss = word.ly + word.h / 2;
     var pt = vp.convertToPdfPoint(word.lx, cyCss);
     return { x: pt[0], y: pt[1] + hb / 2, w: word.w / vp.scale, hb: hb };
-  }
-
-  // her finger can land a few pixels off the bar she means to grab, and the app then
-  // makes a second highlight of its own thickness on top of the one she is dragging.
-  // only the bar she grabbed may change: drop anything this press created.
-  function dropStrays(p) {
-    var P = app();
-    if (!P || !P.annos) return;
-    var list = P.annos[p.info.pg.id] || [];
-    var keep = [], dropped = false;
-    for (var i = 0; i < list.length; i++) {
-      var a = list[i];
-      if (a && a.t === 'bar' && p.before.indexOf(a.id) < 0) { dropped = true; continue; }
-      keep.push(a);
-    }
-    if (!dropped) return;
-    P.annos[p.info.pg.id] = keep;
-    render(p.info);
   }
 
   // a bar narrower than the two handles has no free body to grab: there a press on
@@ -165,7 +146,7 @@
     var P = app();
     var before = ((P.annos && P.annos[info.pg.id]) || []).map(function (a) { return a.id; });
     var bar = barAt(info, e.clientX, e.clientY);
-    press = { info: info, bar: bar, grab: bar ? 1 : 0, before: before, x0: e.clientX, y0: e.clientY, moved: false, bx: bar ? bar.x : 0, by: bar ? bar.y : 0 };
+    press = { info: info, bar: bar, before: before, x0: e.clientX, y0: e.clientY, moved: false, bx: bar ? bar.x : 0, by: bar ? bar.y : 0 };
   }, true);
 
   document.addEventListener('pointermove', function (e) {
@@ -174,7 +155,6 @@
     if (!press.moved && Math.sqrt(dx * dx + dy * dy) < 8) return;
     if (!press.bar) return;               // a fresh mark: the app makes it, we refine on release
     press.moved = true;
-    if (press.grab) dropStrays(press);
     var b = press.bar, info = press.info;
     var k = (info.vp.scale || 1) * (info.z || 1);
     b.x = press.bx + dx / k;
@@ -189,7 +169,7 @@
     var P = app();
     if (!P) return;
     if (p.bar) {
-      if (p.moved) { if (p.grab) dropStrays(p); p.bar.__fixed = 1; save(); }
+      if (p.moved) { p.bar.__fixed = 1; save(); }
       return;
     }
     // a tap on plain text: the app has just made a line-wide bar, cut it to the word
@@ -204,8 +184,8 @@
     if (!word) return;
     var s = shape(p.info, word, fresh);
     var ratio = (fresh.hb > 0 && fresh.h > 0) ? fresh.h / fresh.hb : 1;
-    fresh.x = s.x; fresh.y = s.y; fresh.w = s.w; fresh.hb = s.hb;
-    fresh.h = s.hb * ratio;
+    fresh.x = s.x; fresh.y = s.y; fresh.w = s.w;
+    fresh.h = s.hb * ratio; fresh.hb = fresh.h;
     fresh.word = word.word;
     fresh.__fixed = 1;
     render(p.info);

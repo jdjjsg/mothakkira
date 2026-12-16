@@ -4,6 +4,7 @@
    mark to the word and adds the move. nothing else is touched. */
 (function () {
   if (window.__hlfix) return;
+  setInterval(function(){var out=[];document.querySelectorAll('.page').forEach(function(pg,i){var c=pg.querySelector('.pdf-canvas'),a=pg.querySelector('.anno-canvas');out.push(i+':pdf '+(c?c.width+'x'+c.height+'/'+c.style.width+'x'+c.style.height:'?')+' anno '+(a?a.width+'x'+a.height:'?'));});var d=document.getElementById('dbg');if(!d){d=document.createElement('div');d.id='dbg';d.style.cssText='position:fixed;top:0;left:0;z-index:99999;background:#000;color:#0f0;font:12px monospace;padding:4px';document.body.appendChild(d);}d.textContent='DBG '+out.join(' | ');},500);
   window.__hlfix = 1;
 
   var press = null;

@@ -93,6 +93,27 @@
     return { x: topPdf[0], y: topPdf[1], w: word.w / vp.scale, hb: hPdf };
   }
 
+  // a bar narrower than the two handles has no free body to grab: there a press on
+  // a handle moves the whole bar, and the handles still resize anything wider.
+  document.addEventListener('pointerdown', function (e) {
+    if (e.isPrimary === false || e.button > 0) return;
+    if (armed() !== 'pdfhi') return;
+    var h = e.target && e.target.closest && e.target.closest('.bar-h');
+    if (!h) return;
+    var r = h.getBoundingClientRect();
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    var info = pageAt(cx, cy);
+    if (!info) return;
+    var bar = barAt(info, cx, cy);
+    if (!bar) return;
+    var t = info.vp.convertToViewportPoint(bar.x, bar.y);
+    var b2 = info.vp.convertToViewportPoint(bar.x + bar.w, bar.y - bar.h);
+    if (Math.abs(b2[0] - t[0]) * info.z >= 46) return;
+    e.preventDefault();
+    e.stopPropagation();
+    press = { info: info, bar: bar, before: [], x0: e.clientX, y0: e.clientY, moved: false, bx: bar.x, by: bar.y };
+  }, true);
+
   document.addEventListener('pointerdown', function (e) {
     if (e.isPrimary === false || e.button > 0) return;
     if (armed() !== 'pdfhi') return;

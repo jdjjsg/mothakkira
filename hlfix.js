@@ -192,6 +192,26 @@
     save();
   }, true);
 
+
+  /* dragging a handle extends the bar sideways only: its thickness is locked
+     to the value it had when the drag began, whatever else touches it */
+  var lockH = null;
+  document.addEventListener('pointerdown', function (e) {
+    var hd = e.target && e.target.closest && e.target.closest('.bar-h');
+    if (!hd) { lockH = null; return; }
+    var r = hd.getBoundingClientRect();
+    var hit = infoForBarAt(r.left + r.width / 2, r.top + r.height / 2);
+    lockH = hit ? { bar: hit.bar, h: hit.bar.h, hb: hit.bar.hb, y: hit.bar.y } : null;
+  }, true);
+  document.addEventListener('pointermove', function () {
+    if (!lockH) return;
+    var L = lockH;
+    requestAnimationFrame(function () {
+      if (L.bar.h !== L.h) { L.bar.h = L.h; L.bar.hb = L.hb; L.bar.y = L.y; }
+    });
+  }, true);
+  document.addEventListener('pointerup', function () { lockH = null; }, true);
+
   /* the translation card goes where she puts it, and stays there after a reload */
   (function () {
     var KEY = 'mthTrPos';

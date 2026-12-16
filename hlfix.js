@@ -184,8 +184,7 @@
     if (!word) return;
     var s = shape(p.info, word, fresh);
     var ratio = (fresh.hb > 0 && fresh.h > 0) ? fresh.h / fresh.hb : 1;
-    fresh.x = s.x; fresh.w = s.w;
-    fresh.y = s.y - s.hb / 2 + fresh.h / 2; fresh.hb = fresh.h;
+    fresh.x = s.x; fresh.w = s.w; fresh.hb = fresh.h;
     fresh.word = word.word;
     fresh.__fixed = 1;
     render(p.info);

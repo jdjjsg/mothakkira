@@ -107,7 +107,7 @@
   // ink of the word. only the position and the width are set here, never the height.
   function shape(info, word, bar) {
     var vp = info.vp;
-    var hb = 14;   // fixed thickness: same for every word, scaled only by her slider
+    var hb = Math.max(5, word.h * 1.55) / vp.scale;
     var cyCss = word.ly + word.h / 2;
     var pt = vp.convertToPdfPoint(word.lx, cyCss);
     return { x: pt[0], y: pt[1] + hb / 2, w: word.w / vp.scale, hb: hb };
@@ -191,26 +191,6 @@
     render(p.info);
     save();
   }, true);
-
-
-  /* dragging a handle extends the bar sideways only: its thickness is locked
-     to the value it had when the drag began, whatever else touches it */
-  var lockH = null;
-  document.addEventListener('pointerdown', function (e) {
-    var hd = e.target && e.target.closest && e.target.closest('.bar-h');
-    if (!hd) { lockH = null; return; }
-    var r = hd.getBoundingClientRect();
-    var hit = infoForBarAt(r.left + r.width / 2, r.top + r.height / 2);
-    lockH = hit ? { bar: hit.bar, h: hit.bar.h, hb: hit.bar.hb } : null;
-  }, true);
-  document.addEventListener('pointermove', function () {
-    if (!lockH) return;
-    var L = lockH;
-    requestAnimationFrame(function () {
-      if (L.bar.h !== L.h) { L.bar.h = L.h; L.bar.hb = L.hb; }
-    });
-  }, true);
-  document.addEventListener('pointerup', function () { lockH = null; }, true);
 
   /* the translation card goes where she puts it, and stays there after a reload */
   (function () {

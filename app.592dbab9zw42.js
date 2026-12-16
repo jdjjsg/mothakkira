@@ -344,7 +344,7 @@ tslib/tslib.es6.js:
       c.textContent = '';
       var a = document.createElement('div');
       a.textContent = src;
-      a.setAttribute('style','font-size:12px;color:#8a8378;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:right');
+      a.setAttribute('style','font-size:12px;color:#8a8378;margin-bottom:2px;white-space:normal;overflow-wrap:anywhere;max-height:4.2em;overflow:hidden;direction:ltr;text-align:right');
       var b2 = document.createElement('div');
       b2.textContent = txt;
       b2.setAttribute('style','font-weight:600;font-size:17px;color:#1c2b2a');
@@ -451,6 +451,12 @@ tslib/tslib.es6.js:
     document.addEventListener('pointerup', function(){ clearTimeout(timer); timer = setTimeout(check, 140); }, true);
     window.addEventListener('scroll', function(){ hide(); }, true);
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape') hide(); });
+    document.addEventListener('pointerdown', function(e){
+      if (!card || card.style.display === 'none') return;
+      var t = e.target;
+      if (t && t.closest && (t.closest('.mth-tr-card') || t.closest('.text-layer') || t.closest('.bar-ui'))) return;
+      dismissed = true; hide();
+    }, true);
   } catch (e) {}
 })();
 

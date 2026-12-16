@@ -113,6 +113,24 @@
     return { x: pt[0], y: pt[1] + hb / 2, w: word.w / vp.scale, hb: hb };
   }
 
+  // her finger can land a few pixels off the bar she means to grab, and the app then
+  // makes a second highlight of its own thickness on top of the one she is dragging.
+  // only the bar she grabbed may change: drop anything this press created.
+  function dropStrays(p) {
+    var P = app();
+    if (!P || !P.annos) return;
+    var list = P.annos[p.info.pg.id] || [];
+    var keep = [], dropped = false;
+    for (var i = 0; i < list.length; i++) {
+      var a = list[i];
+      if (a && a.t === 'bar' && p.before.indexOf(a.id) < 0) { dropped = true; continue; }
+      keep.push(a);
+    }
+    if (!dropped) return;
+    P.annos[p.info.pg.id] = keep;
+    render(p.info);
+  }
+
   // a bar narrower than the two handles has no free body to grab: there a press on
   // a handle moves the whole bar, and the handles still resize anything wider.
   document.addEventListener('pointerdown', function (e) {
@@ -146,7 +164,7 @@
     var P = app();
     var before = ((P.annos && P.annos[info.pg.id]) || []).map(function (a) { return a.id; });
     var bar = barAt(info, e.clientX, e.clientY);
-    press = { info: info, bar: bar, before: before, x0: e.clientX, y0: e.clientY, moved: false, bx: bar ? bar.x : 0, by: bar ? bar.y : 0 };
+    press = { info: info, bar: bar, grab: bar ? 1 : 0, before: before, x0: e.clientX, y0: e.clientY, moved: false, bx: bar ? bar.x : 0, by: bar ? bar.y : 0 };
   }, true);
 
   document.addEventListener('pointermove', function (e) {
@@ -155,6 +173,7 @@
     if (!press.moved && Math.sqrt(dx * dx + dy * dy) < 8) return;
     if (!press.bar) return;               // a fresh mark: the app makes it, we refine on release
     press.moved = true;
+    if (press.grab) dropStrays(press);
     var b = press.bar, info = press.info;
     var k = (info.vp.scale || 1) * (info.z || 1);
     b.x = press.bx + dx / k;
@@ -169,7 +188,7 @@
     var P = app();
     if (!P) return;
     if (p.bar) {
-      if (p.moved) { p.bar.__fixed = 1; save(); }
+      if (p.moved) { if (p.grab) dropStrays(p); p.bar.__fixed = 1; save(); }
       return;
     }
     // a tap on plain text: the app has just made a line-wide bar, cut it to the word

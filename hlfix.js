@@ -222,13 +222,18 @@
       drag.c.style.left = Math.round(left) + 'px';
       drag.c.style.top = Math.round(top) + 'px';
       pos = { left: left, top: top };
+      try { localStorage.setItem(KEY, JSON.stringify(pos)); } catch (e2) {}
       e.preventDefault();
       e.stopPropagation();
     }, true);
-    document.addEventListener('pointerup', function () {
+    function end() {
       if (!drag) return;
       drag = null;
       try { if (pos) localStorage.setItem(KEY, JSON.stringify(pos)); } catch (e) {}
-    }, true);
+      setTimeout(apply, 30);
+    }
+    document.addEventListener('pointerup', end, true);
+    window.addEventListener('pointerup', end, true);
+    document.addEventListener('pointercancel', end, true);
   })();
 })();

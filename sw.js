@@ -2,7 +2,7 @@
    opens without a network, and receives a pdf shared into the app from another app.
    nothing here uploads anything: a shared file is parked in a local cache and read
    straight back by the page. */
-const SHELL_CACHE = 'mothakkira-shell-v4';
+const SHELL_CACHE = 'mothakkira-shell-v5';
 const SHARE_CACHE = 'mothakkira-share';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './pdf.min.mjs', './pdf.worker.min.mjs', './icon-192-v4.png', './icon-512-v4.png', './hero-pen.webp', './hero-mark-v3.webp', './hero-pen-lg.webp'];
 

@@ -107,9 +107,7 @@
   // ink of the word. only the position and the width are set here, never the height.
   function shape(info, word, bar) {
     var vp = info.vp;
-    var hb = (bar && typeof bar.hb === 'number' && bar.hb > 0)
-      ? bar.hb
-      : Math.max(5, word.h * 1.55) / vp.scale;
+    var hb = Math.max(5, word.h * 1.55) / vp.scale;
     var cyCss = word.ly + word.h / 2;
     var pt = vp.convertToPdfPoint(word.lx, cyCss);
     return { x: pt[0], y: pt[1] + hb / 2, w: word.w / vp.scale, hb: hb };
@@ -185,8 +183,9 @@
     var word = wordAt(p.info, e.clientX, e.clientY);
     if (!word) return;
     var s = shape(p.info, word, fresh);
+    var ratio = (fresh.hb > 0 && fresh.h > 0) ? fresh.h / fresh.hb : 1;
     fresh.x = s.x; fresh.y = s.y; fresh.w = s.w; fresh.hb = s.hb;
-    if (!(typeof fresh.h === 'number' && fresh.h > 0)) fresh.h = s.hb;
+    fresh.h = s.hb * ratio;
     fresh.word = word.word;
     fresh.__fixed = 1;
     render(p.info);

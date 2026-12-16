@@ -194,7 +194,10 @@
     function card() { return document.querySelector('.mth-tr-card'); }
     function apply() {
       var c = card();
-      if (!c || !pos || c.style.display === 'none') return;
+      if (!c) return;
+      c.style.pointerEvents = 'auto';
+      if (!pos || c.style.display === 'none') return;
+      c.style.pointerEvents = 'auto';
       c.style.left = Math.round(pos.left) + 'px';
       c.style.top = Math.round(pos.top) + 'px';
     }

@@ -4,7 +4,6 @@
    mark to the word and adds the move. nothing else is touched. */
 (function () {
   if (window.__hlfix) return;
-  setInterval(function(){var P=window.__pdfapp;if(!P)return;var out=[];for(var k in P.annos){(P.annos[k]||[]).forEach(function(a){if(a.t==='bar')out.push(a.word+' h='+Math.round(a.h*100)/100+' hb='+Math.round(a.hb*100)/100+' y='+Math.round(a.y*100)/100+' w='+Math.round(a.w));});}var d=document.getElementById('dbg');if(!d){d=document.createElement('div');d.id='dbg';d.style.cssText='position:fixed;top:0;left:0;z-index:99999;background:#000;color:#0f0;font:14px monospace;padding:4px';document.body.appendChild(d);}var cv=document.querySelector('.anno-canvas');var bx=document.querySelector('.page-box');d.textContent='DBG '+out.join(' | ')+' canvas='+(cv?cv.width+'x'+cv.height+' style='+cv.style.width+'x'+cv.style.height:'?')+' box='+(bx?Math.round(bx.getBoundingClientRect().width)+'x'+Math.round(bx.getBoundingClientRect().height)+' tr='+getComputedStyle(bx).transform:'?');},500);
   window.__hlfix = 1;
 
   var press = null;
@@ -185,8 +184,8 @@
     if (!word) return;
     var s = shape(p.info, word, fresh);
     var ratio = (fresh.hb > 0 && fresh.h > 0) ? fresh.h / fresh.hb : 1;
-    fresh.x = s.x; fresh.y = s.y; fresh.w = s.w;
-    fresh.h = s.hb * ratio; fresh.hb = fresh.h;
+    fresh.x = s.x; fresh.w = s.w;
+    fresh.y = s.y - s.hb / 2 + fresh.h / 2; fresh.hb = fresh.h;
     fresh.word = word.word;
     fresh.__fixed = 1;
     render(p.info);

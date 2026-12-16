@@ -62,9 +62,10 @@
         var rect = r.getBoundingClientRect();
         if (!rect.width || !rect.height) continue;
         var lx = rect.left - info.box.left, ly = rect.top - info.box.top;
-        if (px < lx - 3 || px > lx + rect.width + 3) continue;
-        if (py < ly - 4 || py > ly + rect.height + 4) continue;
-        var d = Math.abs(py - (ly + rect.height / 2));
+        var dx = px < lx ? lx - px : (px > lx + rect.width ? px - (lx + rect.width) : 0);
+        var dy = py < ly ? ly - py : (py > ly + rect.height ? py - (ly + rect.height) : 0);
+        if (dy > 14 || dx > 8) continue;
+        var d = dy * 3 + dx;
         if (d < bd) { bd = d; best = { lx: lx, ly: ly, w: rect.width, h: rect.height, word: m[0] }; }
       }
     }

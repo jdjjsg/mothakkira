@@ -103,13 +103,16 @@
     var P = app();
     try { if (P.save) P.save(); } catch (e) {}
   }
-  function shape(info, word) {
+  // a highlight keeps the thickness it was made with: the app measured it from the
+  // ink of the word. only the position and the width are set here, never the height.
+  function shape(info, word, bar) {
     var vp = info.vp;
-    var hCss = Math.max(5, word.h * 1.55);
+    var hb = (bar && typeof bar.hb === 'number' && bar.hb > 0)
+      ? bar.hb
+      : Math.max(5, word.h * 1.55) / vp.scale;
     var cyCss = word.ly + word.h / 2;
-    var topPdf = vp.convertToPdfPoint(word.lx, cyCss - hCss / 2);
-    var hPdf = hCss / vp.scale;
-    return { x: topPdf[0], y: topPdf[1], w: word.w / vp.scale, hb: hPdf };
+    var pt = vp.convertToPdfPoint(word.lx, cyCss);
+    return { x: pt[0], y: pt[1] + hb / 2, w: word.w / vp.scale, hb: hb };
   }
 
   // a bar narrower than the two handles has no free body to grab: there a press on
@@ -181,9 +184,9 @@
     if (!fresh) return;
     var word = wordAt(p.info, e.clientX, e.clientY);
     if (!word) return;
-    var s = shape(p.info, word);
+    var s = shape(p.info, word, fresh);
     fresh.x = s.x; fresh.y = s.y; fresh.w = s.w; fresh.hb = s.hb;
-    fresh.h = s.hb * ((window.__reader && window.__reader.barScale) || 1);
+    if (!(typeof fresh.h === 'number' && fresh.h > 0)) fresh.h = s.hb;
     fresh.word = word.word;
     fresh.__fixed = 1;
     render(p.info);

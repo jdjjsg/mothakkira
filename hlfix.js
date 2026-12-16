@@ -185,4 +185,47 @@
     render(p.info);
     save();
   }, true);
+
+  /* the translation card goes where she puts it, and stays there after a reload */
+  (function () {
+    var KEY = 'mthTrPos';
+    var pos = null;
+    try { pos = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { pos = null; }
+    function card() { return document.querySelector('.mth-tr-card'); }
+    function apply() {
+      var c = card();
+      if (!c || !pos || c.style.display === 'none') return;
+      c.style.left = Math.round(pos.left) + 'px';
+      c.style.top = Math.round(pos.top) + 'px';
+    }
+    setInterval(apply, 120);
+    var drag = null;
+    document.addEventListener('pointerdown', function (e) {
+      var c = card();
+      if (!c || c.style.display === 'none') return;
+      if (!e.target || !e.target.closest || !e.target.closest('.mth-tr-card')) return;
+      if (e.target.closest('button')) return;
+      var r = c.getBoundingClientRect();
+      drag = { x0: e.clientX, y0: e.clientY, left: r.left, top: r.top, c: c };
+      c.style.pointerEvents = 'auto';
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
+    document.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var left = drag.left + (e.clientX - drag.x0), top = drag.top + (e.clientY - drag.y0);
+      left = Math.max(4, Math.min(left, window.innerWidth - 60));
+      top = Math.max(4, Math.min(top, window.innerHeight - 40));
+      drag.c.style.left = Math.round(left) + 'px';
+      drag.c.style.top = Math.round(top) + 'px';
+      pos = { left: left, top: top };
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
+    document.addEventListener('pointerup', function () {
+      if (!drag) return;
+      drag = null;
+      try { if (pos) localStorage.setItem(KEY, JSON.stringify(pos)); } catch (e) {}
+    }, true);
+  })();
 })();

@@ -4,7 +4,8 @@
    mark to the word and adds the move. nothing else is touched. */
 (function () {
   if (window.__hlfix) return;
-  setInterval(function(){var out=[];document.querySelectorAll('.page').forEach(function(pg,i){var c=pg.querySelector('.pdf-canvas'),a=pg.querySelector('.anno-canvas');out.push(i+':pdf '+(c?c.width+'x'+c.height+'/'+c.style.width+'x'+c.style.height:'?')+' anno '+(a?a.width+'x'+a.height:'?'));});var d=document.getElementById('dbg');if(!d){d=document.createElement('div');d.id='dbg';d.style.cssText='position:fixed;top:0;left:0;z-index:99999;background:#000;color:#0f0;font:12px monospace;padding:4px';document.body.appendChild(d);}d.textContent='DBG '+out.join(' | ');},500);
+  setInterval(function(){try{document.querySelectorAll('.page').forEach(function(pg){var r=pg.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var c=pg.querySelector('.pdf-canvas');if(!c||!c.width)return;var x=c.getContext('2d'),d=x.getImageData(0,0,Math.min(c.width,400),Math.min(c.height,400)).data,ink=0;for(var i=0;i<d.length;i+=40){if(d[i]<200||d[i+1]<200||d[i+2]<200){ink=1;break;}}if(!ink&&!pg.__blankFix){pg.__blankFix=1;var sc=pg.closest('.doc-scroll')||document.scrollingElement;if(sc){sc.scrollTop+=2;setTimeout(function(){sc.scrollTop-=2;pg.__blankFix=0;},300);}}});}catch(e){}},800);
+
   window.__hlfix = 1;
 
   var press = null;

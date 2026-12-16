@@ -68,7 +68,7 @@
     var tl = info.pageEl._parts && info.pageEl._parts.textLayer;
     if (!tl) return null;
     var z = info.z || 1;
-    var px = (x - info.box.left) / z, py = (y - info.box.top) / z;
+    var px = x - info.box.left, py = y - info.box.top;
     var best = null, bd = 1e9;
     var spans = tl.querySelectorAll('span');
     for (var i = 0; i < spans.length; i++) {
@@ -81,12 +81,12 @@
         r.setEnd(node, m.index + m[0].length);
         var rect = r.getBoundingClientRect();
         if (!rect.width || !rect.height) continue;
-        var lx = (rect.left - info.box.left) / z, ly = (rect.top - info.box.top) / z;
+        var lx = rect.left - info.box.left, ly = rect.top - info.box.top;
         var dx = px < lx ? lx - px : (px > lx + rect.width ? px - (lx + rect.width) : 0);
         var dy = py < ly ? ly - py : (py > ly + rect.height ? py - (ly + rect.height) : 0);
         if (dy > 14 || dx > 8) continue;
         var d = dy * 3 + dx;
-        if (d < bd) { bd = d; best = { lx: lx, ly: ly, w: rect.width / z, h: rect.height / z, word: m[0] }; }
+        if (d < bd) { bd = d; best = { lx: lx / z, ly: ly / z, w: rect.width / z, h: rect.height / z, word: m[0] }; }
       }
     }
     return best;

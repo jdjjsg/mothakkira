@@ -45,6 +45,25 @@
     }
     return best;
   }
+  function infoForBarAt(cx, cy) {
+    var P = app();
+    if (!P) return null;
+    var els = document.querySelectorAll('.page');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (!el._parts || !el._parts.box) continue;
+      var box = el._parts.box.getBoundingClientRect();
+      if (cx < box.left || cx > box.right || cy < box.top || cy > box.bottom) continue;
+      var page = null;
+      for (var j = 0; j < P.pages.length; j++) if (P.pages[j].id === el.dataset.pid) page = P.pages[j];
+      if (!page) continue;
+      var z = (window.__reader && window.__reader.docZoom) || 1;
+      var info = { pageEl: el, pg: page, vp: P.vpFor(page, P.scaleOf(page)), box: box, z: z || 1 };
+      var bar = barAt(info, cx, cy);
+      if (bar) return { info: info, bar: bar };
+    }
+    return null;
+  }
   function wordAt(info, x, y) {
     var tl = info.pageEl._parts && info.pageEl._parts.textLayer;
     if (!tl) return null;
@@ -102,10 +121,9 @@
     if (!h) return;
     var r = h.getBoundingClientRect();
     var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-    var info = pageAt(cx, cy);
-    if (!info) return;
-    var bar = barAt(info, cx, cy);
-    if (!bar) return;
+    var hit = infoForBarAt(cx, cy);
+    if (!hit) return;
+    var info = hit.info, bar = hit.bar;
     var t = info.vp.convertToViewportPoint(bar.x, bar.y);
     var b2 = info.vp.convertToViewportPoint(bar.x + bar.w, bar.y - bar.h);
     if (Math.abs(b2[0] - t[0]) * info.z >= 46) return;

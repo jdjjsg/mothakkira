@@ -126,7 +126,11 @@
     var info = hit.info, bar = hit.bar;
     var t = info.vp.convertToViewportPoint(bar.x, bar.y);
     var b2 = info.vp.convertToViewportPoint(bar.x + bar.w, bar.y - bar.h);
-    if (Math.abs(b2[0] - t[0]) * info.z >= 46) return;
+    var lS = info.box.left + Math.min(t[0], b2[0]) * info.z;
+    var rS = info.box.left + Math.max(t[0], b2[0]) * info.z;
+    if (Math.abs(rS - lS) >= 46) return;                 // wide bar: handles resize as before
+    // narrow bar: the outer part of a handle resizes, the part over the word moves it
+    if (e.clientX < lS - 4 || e.clientX > rS + 4) return;
     e.preventDefault();
     e.stopPropagation();
     press = { info: info, bar: bar, before: [], x0: e.clientX, y0: e.clientY, moved: false, bx: bar.x, by: bar.y };

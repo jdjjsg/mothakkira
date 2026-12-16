@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="welcoming">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
+<meta name="theme-color" content="#0b0b0d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Study With Me</title>
+  <link rel="icon" href="./favicon-v4.ico" sizes="any">
+  <link rel="shortcut icon" href="./favicon-v4.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icon-32-v4.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192-v4.png">
+  <meta name="apple-mobile-web-app-title" content="Study With Me">
+  <link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon-180-v4.png">
+<link rel="stylesheet" href="./app.592dbab9v6b.css">
+</head>
+<body>
+<div id="welcome" class="welcome" hidden aria-label="Study With Me">
+  <img class="welcome-img" src="./hero-pen.webp" alt="" decoding="async" fetchpriority="high">
+  <div class="welcome-scrim"></div>
+  <div class="welcome-body">
+    <img class="welcome-mark" src="./hero-mark-v3.webp" alt="Study With Me" decoding="async">
+    <p class="welcome-line">مكتبتُك وقلمُك في مكانٍ واحد</p>
+    <button class="welcome-go" id="welcome-go">ابدئي</button>
+  </div>
+</div>
+<div id="lib-root"></div>
+<script type="module" src="./app.592dbab9zw43.js?v=zw43"></script>
+<script>
+/* boot-guard: if the app has not rendered, the cached shell is probably broken.
+   Recover once automatically by dropping the cache and the worker, then reloading. */
+(function(){
+  if (sessionStorage.getItem('bootGuard') === '2') return;
+  setTimeout(function(){
+    var root = document.getElementById('lib-root');
+    if (root && root.children.length) return;
+    if (document.getElementById('r-scroll') || document.querySelector('.r-scroll')) return;
+    var n = parseInt(sessionStorage.getItem('bootGuard') || '0', 10) + 1;
+    sessionStorage.setItem('bootGuard', String(n));
+    if (n > 2) return;
+    var done = function(){ location.reload(); };
+    Promise.resolve()
+      .then(function(){ return 'caches' in window ? caches.keys().then(function(ks){ return Promise.all(ks.map(function(k){ return caches.delete(k); })); }) : null; })
+      .then(function(){ return navigator.serviceWorker && navigator.serviceWorker.getRegistrations ? navigator.serviceWorker.getRegistrations().then(function(rs){ return Promise.all(rs.map(function(r){ return r.unregister(); })); }) : null; })
+      .then(done, done);
+  }, 4000);
+})();
+</script>
+
+
+<script>
+/* installable app: the worker is what lets her add the app to her home screen and
+   what receives a pdf shared into it from another app */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+  });
+}
+</script>
+<script>
+/* the build she is running, in the corner: it is how we know whether her phone is on
+   the new build or a cached one */
+(function(){
+  function hash(){
+    var s = [].slice.call(document.scripts).map(function(x){ return x.src || ''; })
+      .filter(function(u){ return /app\.[a-z0-9]+\.js/.test(u); })[0] || '';
+    var m = s.match(/app\.([a-z0-9]+)\.js/);
+    return m ? m[1] : '';
+  }
+  function show(){
+    if (!document.body || document.getElementById('buildtag')) return;
+    var d = document.createElement('div');
+    d.id = 'buildtag';
+    d.textContent = hash();
+    d.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:99999;font:11px/1.2 ui-monospace,Menlo,monospace;'
+      + 'color:rgba(30,28,25,.5);background:rgba(255,255,255,.7);border-radius:6px;padding:2px 6px;'
+      + 'pointer-events:none;direction:ltr;user-select:none';
+    document.body.appendChild(d);
+  }
+  function boot(){ setTimeout(show, 500); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+<script src="./chooser.js?v=1"></script>
+<script src="./zoomfix.js?v=1"></script>
+<script src="./voicefix.js?v=1"></script>
+<script src="./textfix.js?v=4"></script>
+<script src="./jumpfix.js?v=2"></script>
+</body>
+</html>
